@@ -1,0 +1,79 @@
+import { execFileSync } from 'child_process'
+import { execa } from 'execa'
+
+async function whichNodeAsync(command: string): Promise<string | null> {
+  if (process.platform === 'win32') {
+    // Avoid shell interpolation here: callers can pass env-derived values
+    // such as $TERMINAL, so command lookup must treat the binary name as data.
+    const result = await execa('where.exe', [command], {
+      stderr: 'ignore',
+      reject: false,
+    })
+    if (result.exitCode !== 0 || !result.stdout) {
+      return null
+    }
+    // where.exe returns multiple paths separated by newlines, return the first
+    return result.stdout.trim().split(/\r?\n/)[0] || null
+  }
+
+  // On POSIX systems (macOS, Linux, WSL), use which
+  const result = await execa('which', [command], {
+    stderr: 'ignore',
+    reject: false,
+  })
+  if (result.exitCode !== 0 || !result.stdout) {
+    return null
+  }
+  return result.stdout.trim()
+}
+
+function whichNodeSync(command: string): string | null {
+  if (process.platform === 'win32') {
+    try {
+      const result = execFileSync('where.exe', [command], {
+        encoding: 'utf-8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      })
+      const output = result.toString().trim()
+      return output.split(/\r?\n/)[0] || null
+    } catch {
+      return null
+    }
+  }
+
+  try {
+    const result = execFileSync('which', [command], {
+      encoding: 'utf-8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+    return result.toString().trim() || null
+  } catch {
+    return null
+  }
+}
+
+const bunWhich =
+  typeof Bun !== 'undefined' && typeof Bun.which === 'function'
+    ? Bun.which
+    : null
+
+/**
+ * Finds the full path to a command executable.
+ * Uses Bun.which when running in Bun (fast, no process spawn),
+ * otherwise spawns the platform-appropriate command.
+ *
+ * @param command - The command name to look up
+ * @returns The full path to the command, or null if not found
+ */
+export const which: (command: string) => Promise<string | null> = bunWhich
+  ? async command => bunWhich(command)
+  : whichNodeAsync
+
+/**
+ * Synchronous version of `which`.
+ *
+ * @param command - The command name to look up
+ * @returns The full path to the command, or null if not found
+ */
+export const whichSync: (command: string) => string | null =
+  bunWhich ?? whichNodeSync
