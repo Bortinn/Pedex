@@ -1,6 +1,6 @@
 # Pedex
 
-Pedex is a local-first terminal coding agent designed for study and modification in VS Code.
+Pedex is a local-first terminal coding agent designed for those who want a local coding agent designed for study and modification.
 
 It includes:
 
@@ -17,7 +17,7 @@ It includes:
 ## Run
 
 ```bash
-cd /home/pedro/Pedex
+cd /home/user/Pedex
 bun run src/main.ts
 ```
 
