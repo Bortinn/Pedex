@@ -1,4 +1,9 @@
-# Pedex
+# ██████╗ ███████╗██████╗ ███████╗██╗  ██╗
+  ██╔══██╗██╔════╝██╔══██╗██╔════╝╚██╗██╔╝
+  ██████╔╝█████╗  ██║  ██║█████╗   ╚███╔╝
+  ██╔═══╝ ██╔══╝  ██║  ██║██╔══╝   ██╔██╗
+  ██║     ███████╗██████╔╝███████╗██╔╝ ██╗
+╚  ═╝     ╚══════╝╚═════╝ ╚══════╝╚═╝  ╚═╝
 
 Pedex is a local-first terminal coding agent designed for those who want a local coding agent designed for study and modification.
 
@@ -20,6 +25,9 @@ It includes:
 cd /home/user/Pedex
 bun run src/main.ts
 ```
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/be77188d-42f5-4fe3-9366-4b90c3fcc7df" />
+
 
 ## Commands
 
