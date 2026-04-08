@@ -1,11 +1,14 @@
-# ██████╗ ███████╗██████╗ ███████╗██╗  ██╗
-  ██╔══██╗██╔════╝██╔══██╗██╔════╝╚██╗██╔╝
-  ██████╔╝█████╗  ██║  ██║█████╗   ╚███╔╝
-  ██╔═══╝ ██╔══╝  ██║  ██║██╔══╝   ██╔██╗
-  ██║     ███████╗██████╔╝███████╗██╔╝ ██╗
-╚  ═╝     ╚══════╝╚═════╝ ╚══════╝╚═╝  ╚═╝
+<h1 align="center">Pedex</h1>
 
-Pedex is a local-first terminal coding agent designed for those who want a local coding agent designed for study and modification.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/be77188d-42f5-4fe3-9366-4b90c3fcc7df" alt="Pedex banner" width="100%" />
+</p>
+
+<p align="center">
+  Local-first terminal coding agent built for study and modification.
+</p>
+
+Pedex is a local-first terminal coding agent designed for those who want a local coding agent they can inspect, study, and modify.
 
 It includes:
 
@@ -25,9 +28,6 @@ It includes:
 cd /home/user/Pedex
 bun run src/main.ts
 ```
-
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/be77188d-42f5-4fe3-9366-4b90c3fcc7df" />
-
 
 ## Commands
 
